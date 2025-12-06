@@ -1,6 +1,3 @@
-import { useMemo, useState } from "react";
-import reactLogo from "./assets/react.svg";
-import viteLogo from "/vite.svg";
 import "./App.css";
 import Conatiner from "./components/conatiner";
 import Product from "./constants/product.json";
@@ -15,10 +12,6 @@ import {
 } from "./app/cartSlice";
 
 function App() {
-  const [count, setCount] = useState(0);
-
-  const prodcuts = Product.products;
-
   const dispatch = useDispatch();
   const cartItems = useSelector((state: RootState) => state.cartSlice.product);
   const totalPrice = useSelector(
@@ -29,10 +22,6 @@ function App() {
     dispatch(addProductInCart(item));
   };
 
-  // const totalPrice = useMemo(() => {
-  //   return cartItems.reduce((acc, curr) => acc + curr.price, 0);
-  // }, [cartItems]);
-  // const totalPrice = cartItems.reduce((acc, curr) => acc + curr.price, 0);
   return (
     <>
       <Conatiner>
